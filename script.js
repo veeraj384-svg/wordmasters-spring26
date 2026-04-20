@@ -1,464 +1,228 @@
 // ============ WORD DATA ============
 const WORDS = [
-  { word: "sect", pos: "noun",
-    def: "A group of people with distinct religious, political, or philosophical beliefs, often a smaller offshoot of a larger group.",
-    ex: "The philosopher founded a small sect devoted to the study of ancient logic." },
-  { word: "repeal", pos: "verb",
-    def: "To officially revoke or cancel a law or formal decision.",
-    ex: "Lawmakers voted to repeal the outdated statute after decades of disuse." },
-  { word: "sallow", pos: "adjective",
-    def: "Of a person's complexion — having an unhealthy yellowish or pale brown color.",
-    ex: "After weeks indoors, her once-bright face looked drawn and sallow." },
-  { word: "zeal", pos: "noun",
-    def: "Great energy or enthusiasm in pursuit of a cause or an objective.",
-    ex: "He tackled the new project with the zeal of a lifelong believer." },
-  { word: "deteriorate", pos: "verb",
-    def: "To become progressively worse in quality, condition, or value.",
-    ex: "The abandoned house began to deteriorate within a single winter." },
-  { word: "elusive", pos: "adjective",
-    def: "Difficult to find, catch, define, or achieve.",
-    ex: "A clear answer to the riddle proved frustratingly elusive." },
-  { word: "clique", pos: "noun",
-    def: "A small, exclusive group of people who share interests and keep others out.",
-    ex: "A tight clique of engineers dominated every design meeting." },
-  { word: "spurn", pos: "verb",
-    def: "To reject with contempt or disdain.",
-    ex: "She did not hesitate to spurn his half-hearted apology." },
-  { word: "fallow", pos: "adjective",
-    def: "Of farmland — plowed but left unseeded for a season; more broadly, inactive or unused.",
-    ex: "The field lay fallow for a year so the soil could recover." },
-  { word: "pluck", pos: "noun / verb",
-    def: "Spirited courage and determination; also, to pull something sharply from a place.",
-    ex: "It took real pluck for the rookie to challenge the champion on stage." },
-  { word: "withdraw", pos: "verb",
-    def: "To remove, take back, or retreat from a place, activity, or commitment.",
-    ex: "He chose to withdraw from the race after an injury in training." },
-  { word: "ruddy", pos: "adjective",
-    def: "Having a healthy, reddish color — especially of the face.",
-    ex: "The farmer's ruddy cheeks hinted at years of outdoor work." },
-  { word: "brink", pos: "noun",
-    def: "The very edge of something — a cliff, a moment, or a decisive change.",
-    ex: "The negotiations teetered on the brink of collapse all night." },
-  { word: "neglect", pos: "verb / noun",
-    def: "To fail to care for or attend to properly; the state of being uncared for.",
-    ex: "Years of neglect had left the garden choked with weeds." },
-  { word: "dormant", pos: "adjective",
-    def: "Temporarily inactive or asleep, but capable of becoming active again.",
-    ex: "The volcano had been dormant for over a century before it rumbled back to life." },
-  { word: "clamor", pos: "noun / verb",
-    def: "A loud, insistent noise or outcry; to demand something noisily.",
-    ex: "The crowd raised a clamor for the encore long after the lights came up." },
-  { word: "pursue", pos: "verb",
-    def: "To follow, chase, or work steadily toward a goal.",
-    ex: "She left her steady job to pursue a career in documentary film." },
-  { word: "tepid", pos: "adjective",
-    def: "Only slightly warm; by extension, lacking enthusiasm or conviction.",
-    ex: "His tepid response made it clear he wasn't really interested." },
-  { word: "flaw", pos: "noun",
-    def: "A mark, weakness, or imperfection that mars something otherwise whole.",
-    ex: "A tiny flaw in the diamond was visible only under the jeweler's loupe." },
-  { word: "prohibit", pos: "verb",
-    def: "To formally forbid an action or thing by authority or rule.",
-    ex: "The new policy will prohibit phones in every classroom." },
-  { word: "ashen", pos: "adjective",
-    def: "Pale gray, like ashes; often describing a face drained of color by shock or illness.",
-    ex: "He went ashen the moment he saw the envelope on the table." },
-  { word: "fluctuation", pos: "noun",
-    def: "An irregular rising and falling in number, amount, or level.",
-    ex: "Traders watched every fluctuation in the market with quiet dread." },
-  { word: "reject", pos: "verb",
-    def: "To refuse to accept, consider, or use something.",
-    ex: "The editor had to reject the manuscript despite its promising premise." },
-  { word: "immobile", pos: "adjective",
-    def: "Not moving; incapable of movement.",
-    ex: "Frozen by surprise, she stood immobile in the doorway." },
-  { word: "clangor", pos: "noun",
-    def: "A loud, resonant, often jarring noise — especially of metal striking metal.",
-    ex: "The clangor of the blacksmith's hammer filled the narrow alley." },
+  { word:"sect", pos:"noun", pron:"sekt",
+    def:"A group of people with distinct religious, political, or philosophical beliefs — often a smaller offshoot of a larger group.",
+    alt:"In older legal use, a faction or party within a larger whole.",
+    syn:["faction","denomination","cult","splinter group"],
+    ant:["mainstream","majority"],
+    ex:["The philosopher founded a small sect devoted to ancient logic.",
+        "Every rebellion begins, they said, with a stubborn sect of two."],
+    tip:"A sect is defined by shared *belief*; a clique is defined by shared *status*.",
+    root:"Latin secta, 'a following' — from sequi, 'to follow.'" },
+  { word:"repeal", pos:"verb",
+    def:"To officially revoke or cancel a law or formal decision.",
+    alt:"As a noun: the act of such cancellation.",
+    syn:["revoke","rescind","annul","overturn"],
+    ant:["enact","pass","ratify","uphold"],
+    ex:["Lawmakers voted to repeal the outdated statute after decades of disuse.",
+        "The repeal of the tariff transformed the port overnight."],
+    tip:"Repeal is a formal legal act; reject is a personal refusal.",
+    root:"Anglo-French repeler, 're- + apeler' — to call back." },
+  { word:"sallow", pos:"adjective", pron:"SAL-oh",
+    def:"Of a complexion — having an unhealthy yellowish or pale brown tint.",
+    alt:"Also a noun: a type of small willow tree found in damp places.",
+    syn:["pallid","wan","jaundiced","pasty"],
+    ant:["ruddy","rosy","flushed","glowing"],
+    ex:["After weeks indoors, her once-bright face looked drawn and sallow.",
+        "The dim lamp lent every guest a sallow, unhappy tint."],
+    tip:"Sallow leans *yellow-brown*; ashen leans *gray*.",
+    root:"Old English salu, 'dusky' — related to German sahl." },
+  { word:"zeal", pos:"noun",
+    def:"Intense energy or enthusiasm in pursuit of a cause.",
+    alt:"Can carry a negative edge — the heat of a fanatic.",
+    syn:["fervor","ardor","passion","gusto"],
+    ant:["apathy","indifference","lethargy"],
+    ex:["He tackled the new project with the zeal of a lifelong believer.",
+        "Reformers preached with a zeal that frightened the cautious."],
+    tip:"Zeal is the *feeling*; pluck is the *courage to act on it*.",
+    root:"Greek zēlos, 'emulation, rivalry.'" },
+  { word:"deteriorate", pos:"verb",
+    def:"To grow progressively worse in quality, condition, or value.",
+    alt:"Used of relationships, health, or materials alike.",
+    syn:["decline","worsen","degrade","decay"],
+    ant:["improve","recover","flourish","mend"],
+    ex:["The abandoned house began to deteriorate within a single winter.",
+        "Negotiations deteriorated from cool to openly hostile."],
+    tip:"Deteriorate implies a *slope downward*; fluctuate implies *movement both ways*.",
+    root:"Latin deterior, 'worse.'" },
+  { word:"elusive", pos:"adjective", pron:"ee-LOO-siv",
+    def:"Difficult to find, catch, define, or remember.",
+    alt:"Often used of ideas and memories, not just people and prey.",
+    syn:["evasive","slippery","intangible","fugitive"],
+    ant:["obvious","accessible","straightforward"],
+    ex:["A clear answer to the riddle proved frustratingly elusive.",
+        "The scent was familiar but its name stayed elusive."],
+    tip:"Elusive things *escape the mind*; dormant things *sleep within it*.",
+    root:"Latin eludere, 'to slip away from.'" },
+  { word:"clique", pos:"noun", pron:"kleek (or click)",
+    def:"A small, exclusive group of people who share interests and keep outsiders out.",
+    alt:"Almost always carries a disapproving tone.",
+    syn:["coterie","in-crowd","circle","cabal"],
+    ant:["community","public","crowd"],
+    ex:["A tight clique of engineers dominated every design meeting.",
+        "She refused to join the literary clique that ran the journal."],
+    tip:"A clique is *social* exclusion; a sect is *ideological* separation.",
+    root:"French clique, originally 'a clique of noisemakers.'" },
+  { word:"spurn", pos:"verb",
+    def:"To reject with contempt or scorn.",
+    alt:"Archaically — to strike or kick something away with the foot.",
+    syn:["scorn","rebuff","disdain","shun"],
+    ant:["embrace","welcome","accept","cherish"],
+    ex:["She did not hesitate to spurn his half-hearted apology.",
+        "The proud knight spurned the offered seat beside the usurper."],
+    tip:"Spurn = reject *with contempt*. Reject alone is neutral.",
+    root:"Old English spurnan, 'to kick.'" },
+  { word:"fallow", pos:"adjective",
+    def:"Of farmland — plowed but left unplanted for a season; more broadly, inactive or unproductive.",
+    alt:"Also a color: a pale brownish-yellow, as in 'fallow deer.'",
+    syn:["idle","dormant","uncultivated","inactive"],
+    ant:["cultivated","productive","active","fertile"],
+    ex:["The field lay fallow for a year so the soil could recover.",
+        "Her writing went through a long fallow stretch after the tour."],
+    tip:"Fallow implies *deliberate rest*; neglect implies *careless failure*.",
+    root:"Old English fealh, 'plowed land.'" },
+  { word:"pluck", pos:"noun / verb",
+    def:"Spirited courage in the face of difficulty; also, to pull sharply from a place.",
+    alt:"In butchery, pluck is the heart, liver, and lungs of an animal.",
+    syn:["grit","mettle","nerve","backbone"],
+    ant:["cowardice","timidity","meekness"],
+    ex:["It took real pluck for the rookie to challenge the champion.",
+        "She reached up to pluck a single ripe fig from the branch."],
+    tip:"Pluck = *courage in action*. Zeal = *burning enthusiasm*.",
+    root:"Old English pluccian, 'to pull.' Courage sense: 19th c., originally the animal 'pluck' — the seat of courage." },
+  { word:"withdraw", pos:"verb",
+    def:"To remove, take back, or retreat — from a place, commitment, or statement.",
+    alt:"Also of money from an account, or of troops from a front.",
+    syn:["retract","retreat","pull out","recall"],
+    ant:["advance","offer","present","engage"],
+    ex:["He chose to withdraw from the race after an injury.",
+        "The senator was forced to withdraw her remarks."],
+    tip:"Withdraw is *personal removal*; repeal is the *formal cancellation of a law*.",
+    root:"Middle English with- 'away' + drawen 'to pull.'" },
+  { word:"ruddy", pos:"adjective",
+    def:"Having a fresh, healthy red color — especially of a complexion.",
+    alt:"In British informal speech, a mild intensifier: 'the ruddy cat again.'",
+    syn:["rosy","florid","flushed","blooming"],
+    ant:["sallow","ashen","pallid","wan"],
+    ex:["The farmer's ruddy cheeks hinted at years of outdoor work.",
+        "A ruddy sunset stained the harbor copper."],
+    tip:"Ruddy = healthy red. Ashen / sallow are its two main opposites.",
+    root:"Old English rudig, from rudu, 'redness.'" },
+  { word:"brink", pos:"noun",
+    def:"The very edge of something — a cliff, a body of water, or a decisive moment.",
+    alt:"Figuratively, the instant before a major change: 'on the brink of war.'",
+    syn:["edge","verge","threshold","precipice"],
+    ant:["middle","center","depths"],
+    ex:["The negotiations teetered on the brink of collapse all night.",
+        "They stood at the brink of the canyon, too awed to speak."],
+    tip:"Brink emphasizes *imminent change*; edge is merely *a boundary*.",
+    root:"Middle English brink, 'bank of a river.'" },
+  { word:"neglect", pos:"verb / noun",
+    def:"To fail to care for or attend to properly; the resulting state of being uncared for.",
+    alt:"In law, an omission of a duty one is bound to perform.",
+    syn:["ignore","overlook","disregard","abandon"],
+    ant:["tend","cherish","maintain","attend to"],
+    ex:["Years of neglect had left the garden choked with weeds.",
+        "Do not neglect to write your grandmother."],
+    tip:"Neglect = *failure of care*. Fallow = *intentional rest*.",
+    root:"Latin neglegere, 'not to pick up.'" },
+  { word:"dormant", pos:"adjective", pron:"DOR-munt",
+    def:"Temporarily inactive or asleep — but capable of becoming active again.",
+    alt:"In heraldry, describes an animal depicted sleeping with its head on its paws.",
+    syn:["latent","inactive","quiescent","hibernating"],
+    ant:["active","awake","erupting","thriving"],
+    ex:["The volcano had been dormant for over a century before it rumbled back to life.",
+        "Her gift for languages lay dormant until she moved abroad."],
+    tip:"Dormant = *sleeping, will wake*. Immobile = *simply not moving*. Fallow = *resting on purpose*.",
+    root:"French dormir, 'to sleep' — Latin dormire." },
+  { word:"clamor", pos:"noun / verb",
+    def:"A loud, insistent outcry or noise; to demand something noisily.",
+    alt:"Often used figuratively: 'a clamor for reform.'",
+    syn:["uproar","din","outcry","hue and cry"],
+    ant:["silence","hush","quiet","murmur"],
+    ex:["The crowd raised a clamor for the encore long after the lights came up.",
+        "Critics clamored for the minister's resignation."],
+    tip:"Clamor = *voices*. Clangor = *metallic sound*.",
+    root:"Latin clamare, 'to cry out.'" },
+  { word:"pursue", pos:"verb",
+    def:"To follow, chase, or work steadily toward a goal.",
+    alt:"Also: to carry on or continue an activity — 'pursue one's studies.'",
+    syn:["chase","seek","follow","strive for"],
+    ant:["abandon","flee","surrender","quit"],
+    ex:["She left her steady job to pursue a career in film.",
+        "Detectives pursued the suspect across three counties."],
+    tip:"Pursue implies *active, sustained* effort. Withdraw is its motional opposite.",
+    root:"Latin prosequi, 'to follow after.'" },
+  { word:"tepid", pos:"adjective",
+    def:"Only slightly warm; by extension, lacking enthusiasm or conviction.",
+    alt:"The figurative meaning is now more common than the literal.",
+    syn:["lukewarm","halfhearted","uninspired","cool"],
+    ant:["enthusiastic","ardent","piping hot","passionate"],
+    ex:["His tepid response made it clear he wasn't really interested.",
+        "The soup had gone tepid in the draft from the window."],
+    tip:"Tepid feelings are *weak*. Zealous feelings are *fierce*.",
+    root:"Latin tepidus, 'warm.'" },
+  { word:"flaw", pos:"noun",
+    def:"A mark, weakness, or imperfection that mars something otherwise whole.",
+    alt:"Archaic meaning: a sudden gust of wind or a squall.",
+    syn:["defect","imperfection","blemish","fault"],
+    ant:["perfection","strength","virtue"],
+    ex:["A tiny flaw in the diamond was visible only under the loupe.",
+        "The plan had one fatal flaw — no one had asked the customers."],
+    tip:"A flaw is *within* the thing; a clamor is *around* it.",
+    root:"Old Norse flaga, 'a slab, a flake.'" },
+  { word:"prohibit", pos:"verb",
+    def:"To formally forbid something by authority or rule.",
+    alt:"Also: to make impossible, as in 'the cost prohibits a rebuild.'",
+    syn:["forbid","ban","outlaw","bar"],
+    ant:["allow","permit","sanction","authorize"],
+    ex:["The new policy will prohibit phones in every classroom.",
+        "Weather prohibited any further climbing that day."],
+    tip:"Prohibit = *forbid by rule*. Spurn = *reject by feeling*.",
+    root:"Latin prohibere, 'to hold back.'" },
+  { word:"ashen", pos:"adjective",
+    def:"Pale gray, like ashes; often describing a face drained of color by shock or illness.",
+    alt:"Literally — made of, or pertaining to, the wood of the ash tree.",
+    syn:["pallid","gray","bloodless","deathly pale"],
+    ant:["ruddy","rosy","flushed","vibrant"],
+    ex:["He went ashen the moment he saw the envelope.",
+        "An ashen sky promised snow before dusk."],
+    tip:"Ashen = *gray pale* (shock). Sallow = *yellow pale* (unhealth).",
+    root:"Old English æsce, 'ash.'" },
+  { word:"fluctuation", pos:"noun",
+    def:"An irregular rising and falling in number, amount, or level.",
+    alt:"Implies *instability*, not simple decline.",
+    syn:["variation","swing","oscillation","shift"],
+    ant:["stability","constancy","steadiness"],
+    ex:["Traders watched every fluctuation in the market with quiet dread.",
+        "Small fluctuations in temperature can ruin a precise experiment."],
+    tip:"Fluctuation = *up and down*. Deterioration = *only down*.",
+    root:"Latin fluctus, 'wave.'" },
+  { word:"reject", pos:"verb / noun",
+    def:"To refuse to accept, consider, or use something; (noun) something discarded as substandard.",
+    alt:"Reject is neutral; spurn is *contemptuous* rejection.",
+    syn:["refuse","decline","dismiss","turn down"],
+    ant:["accept","embrace","welcome","approve"],
+    ex:["The editor had to reject the manuscript despite its promise.",
+        "Defective parts were dropped into the reject bin."],
+    tip:"Reject = plain refusal. Spurn = refusal + scorn.",
+    root:"Latin reicere, 'to throw back.'" },
+  { word:"immobile", pos:"adjective", pron:"ih-MOH-bul",
+    def:"Not moving; incapable of movement.",
+    alt:"Can apply to objects, people, or abstract situations that will not budge.",
+    syn:["motionless","stationary","fixed","static"],
+    ant:["mobile","moving","agile","fluid"],
+    ex:["Frozen by surprise, she stood immobile in the doorway.",
+        "The talks were immobile — neither side would give ground."],
+    tip:"Immobile = *won't move*. Dormant = *sleeping, could wake*.",
+    root:"Latin immobilis, 'not movable.'" },
+  { word:"clangor", pos:"noun", pron:"KLANG-er",
+    def:"A loud, resonant, often jarring noise — especially of metal striking metal.",
+    alt:"Also spelled 'clangour' in British English.",
+    syn:["din","clash","ringing","peal"],
+    ant:["hush","silence","stillness"],
+    ex:["The clangor of the blacksmith's hammer filled the narrow alley.",
+        "A clangor of bells announced the fire before the smoke appeared."],
+    tip:"Clangor = *metallic*. Clamor = *of voices*.",
+    root:"Latin clangere, 'to resound.'" },
 ];
-
-// ============ STATE ============
-const STORAGE_KEY = "wordmasters-spring26-v1";
-const state = loadState();
-
-function loadState() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    return {
-      status: saved.status || {}, // word -> "learning" | "mastered"
-      route: "home",
-      studyIdx: 0,
-    };
-  } catch {
-    return { status: {}, route: "home", studyIdx: 0 };
-  }
-}
-function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ status: state.status }));
-  } catch {}
-}
-
-// ============ ROUTING ============
-const view = document.getElementById("view");
-
-function go(route) {
-  state.route = route;
-  document.querySelectorAll(".nav-link").forEach(n => {
-    n.classList.toggle("active", n.dataset.route === route);
-  });
-  render();
-}
-
-function render() {
-  const tpl = document.getElementById("tpl-" + state.route);
-  view.innerHTML = "";
-  view.appendChild(tpl.content.cloneNode(true));
-  view.firstElementChild.classList.add("fade-in");
-
-  if (state.route === "home") mountHome();
-  if (state.route === "study") mountStudy();
-  if (state.route === "quiz") mountQuiz();
-  if (state.route === "match") mountMatch();
-
-  updateMeta();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function updateMeta() {
-  const mastered = Object.values(state.status).filter(s => s === "mastered").length;
-  document.getElementById("meta-mastered").textContent = mastered;
-  const hero = document.getElementById("hero-progress");
-  if (hero) hero.textContent = Math.round((mastered / WORDS.length) * 100) + "%";
-}
-
-// ============ HOME ============
-function mountHome() {
-  const grid = document.getElementById("word-grid");
-  WORDS.forEach((w, i) => {
-    const card = document.createElement("div");
-    card.className = "word-card" + (state.status[w.word] === "mastered" ? " mastered" : "");
-    card.innerHTML = `
-      <div class="word-card-num">Word ${String(i + 1).padStart(2, "0")}</div>
-      <div class="word-card-word">${w.word}</div>
-      <div class="word-card-pos">${w.pos}</div>
-      <div class="word-card-def">${w.def}</div>
-    `;
-    card.addEventListener("click", () => card.classList.toggle("open"));
-    grid.appendChild(card);
-  });
-}
-
-// ============ STUDY ============
-function mountStudy() {
-  const flash = document.getElementById("flash");
-  const idxEl = document.getElementById("flash-idx");
-  const wordEl = document.getElementById("flash-word");
-  const posEl = document.getElementById("flash-pos");
-  const defEl = document.getElementById("flash-def");
-  const exEl = document.getElementById("flash-ex");
-  const bar = document.getElementById("study-bar");
-  const count = document.getElementById("study-count");
-  const markLearn = document.getElementById("mark-learning");
-  const markMaster = document.getElementById("mark-mastered");
-
-  function renderCard() {
-    const w = WORDS[state.studyIdx];
-    flash.classList.remove("flipped");
-    idxEl.textContent = `${state.studyIdx + 1} / ${WORDS.length}`;
-    wordEl.textContent = w.word;
-    posEl.textContent = w.pos;
-    defEl.textContent = w.def;
-    exEl.textContent = w.ex;
-
-    const s = state.status[w.word];
-    markLearn.classList.toggle("active-learn", s === "learning");
-    markMaster.classList.toggle("active-master", s === "mastered");
-
-    const mastered = Object.values(state.status).filter(s => s === "mastered").length;
-    bar.style.width = (mastered / WORDS.length * 100) + "%";
-    count.textContent = mastered;
-  }
-
-  flash.addEventListener("click", () => flash.classList.toggle("flipped"));
-  document.getElementById("prev-card").addEventListener("click", e => {
-    e.stopPropagation();
-    state.studyIdx = (state.studyIdx - 1 + WORDS.length) % WORDS.length;
-    renderCard();
-  });
-  document.getElementById("next-card").addEventListener("click", e => {
-    e.stopPropagation();
-    state.studyIdx = (state.studyIdx + 1) % WORDS.length;
-    renderCard();
-  });
-  markLearn.addEventListener("click", () => {
-    const w = WORDS[state.studyIdx];
-    state.status[w.word] = state.status[w.word] === "learning" ? undefined : "learning";
-    if (!state.status[w.word]) delete state.status[w.word];
-    saveState(); renderCard(); updateMeta();
-  });
-  markMaster.addEventListener("click", () => {
-    const w = WORDS[state.studyIdx];
-    state.status[w.word] = state.status[w.word] === "mastered" ? undefined : "mastered";
-    if (!state.status[w.word]) delete state.status[w.word];
-    saveState(); renderCard(); updateMeta();
-    if (state.status[w.word] === "mastered") {
-      setTimeout(() => {
-        state.studyIdx = (state.studyIdx + 1) % WORDS.length;
-        renderCard();
-      }, 350);
-    }
-  });
-
-  document.addEventListener("keydown", studyKeys);
-  renderCard();
-}
-
-function studyKeys(e) {
-  if (state.route !== "study") return;
-  if (e.key === "ArrowRight") document.getElementById("next-card")?.click();
-  if (e.key === "ArrowLeft") document.getElementById("prev-card")?.click();
-  if (e.key === " ") { e.preventDefault(); document.getElementById("flash")?.classList.toggle("flipped"); }
-}
-
-// ============ QUIZ ============
-const QUIZ_LEN = 10;
-let quizDeck = [];
-let quizIdx = 0;
-let quizScore = 0;
-
-function mountQuiz() {
-  quizDeck = buildQuizDeck();
-  quizIdx = 0;
-  quizScore = 0;
-
-  document.getElementById("q-total").textContent = QUIZ_LEN;
-  renderQuizQuestion();
-}
-
-function buildQuizDeck() {
-  const shuffled = shuffle([...WORDS]).slice(0, QUIZ_LEN);
-  return shuffled.map(target => {
-    const distractors = shuffle(WORDS.filter(w => w.word !== target.word)).slice(0, 3);
-    const options = shuffle([target, ...distractors]);
-    return { target, options };
-  });
-}
-
-function renderQuizQuestion() {
-  if (quizIdx >= QUIZ_LEN) return renderQuizResult();
-
-  const { target, options } = quizDeck[quizIdx];
-  document.getElementById("q-idx").textContent = quizIdx + 1;
-  document.getElementById("q-score").textContent = quizScore;
-  document.getElementById("q-prompt").textContent = target.def;
-
-  const wrap = document.getElementById("q-options");
-  wrap.innerHTML = "";
-  const keys = ["A", "B", "C", "D"];
-  options.forEach((opt, i) => {
-    const b = document.createElement("button");
-    b.className = "quiz-option";
-    b.innerHTML = `<span class="opt-key">${keys[i]}</span><span>${opt.word}</span>`;
-    b.addEventListener("click", () => answerQuiz(b, opt, target));
-    wrap.appendChild(b);
-  });
-
-  const feedback = document.getElementById("q-feedback");
-  feedback.textContent = "";
-  feedback.className = "q-feedback";
-  document.getElementById("q-next").hidden = true;
-}
-
-function answerQuiz(btn, chosen, target) {
-  const buttons = [...document.querySelectorAll(".quiz-option")];
-  buttons.forEach(b => b.disabled = true);
-  const correct = chosen.word === target.word;
-  if (correct) {
-    btn.classList.add("correct");
-    quizScore++;
-    document.getElementById("q-feedback").textContent = "Nice — " + target.word + " " + target.pos;
-    document.getElementById("q-feedback").classList.add("good");
-  } else {
-    btn.classList.add("wrong");
-    buttons.forEach(b => {
-      if (b.textContent.trim().endsWith(target.word)) b.classList.add("correct");
-    });
-    document.getElementById("q-feedback").textContent = "The answer was " + target.word;
-    document.getElementById("q-feedback").classList.add("bad");
-  }
-  document.getElementById("q-score").textContent = quizScore;
-
-  const next = document.getElementById("q-next");
-  next.hidden = false;
-  next.onclick = () => {
-    quizIdx++;
-    renderQuizQuestion();
-  };
-}
-
-function renderQuizResult() {
-  const card = document.getElementById("quiz-card");
-  const pct = Math.round((quizScore / QUIZ_LEN) * 100);
-  const circ = 2 * Math.PI * 70;
-  const dash = circ * (quizScore / QUIZ_LEN);
-  const msg = pct === 100
-    ? "Flawless. You're tournament ready."
-    : pct >= 80
-    ? "Strong. A couple more reps and it's locked in."
-    : pct >= 50
-    ? "Solid start — flip back to the flashcards and run it again."
-    : "A warm-up. Revisit the list and come back swinging.";
-
-  card.innerHTML = `
-    <div class="quiz-result">
-      <div class="score-ring">
-        <svg width="160" height="160">
-          <circle cx="80" cy="80" r="70" stroke="rgba(255,255,255,0.08)" stroke-width="10" fill="none"/>
-          <circle cx="80" cy="80" r="70" stroke="url(#grad)" stroke-width="10" fill="none"
-                  stroke-linecap="round" stroke-dasharray="${dash} ${circ}"/>
-          <defs>
-            <linearGradient id="grad" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0" stop-color="#f9d776"/>
-              <stop offset="1" stop-color="#c98f2b"/>
-            </linearGradient>
-          </defs>
-        </svg>
-        <span class="score-num">${quizScore}<span style="color:var(--muted); font-size:24px;">/${QUIZ_LEN}</span></span>
-      </div>
-      <h3>${pct}%</h3>
-      <p>${msg}</p>
-      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn btn-primary" id="q-retry">Try another round</button>
-        <button class="btn btn-ghost" id="q-back">Back to study</button>
-      </div>
-    </div>
-  `;
-  document.getElementById("q-retry").addEventListener("click", () => mountQuiz());
-  document.getElementById("q-back").addEventListener("click", () => go("study"));
-}
-
-// ============ MATCH ============
-const MATCH_LEN = 8;
-let matchState = null;
-
-function mountMatch() {
-  startMatch();
-  document.getElementById("m-reset").addEventListener("click", startMatch);
-}
-
-function startMatch() {
-  const picks = shuffle([...WORDS]).slice(0, MATCH_LEN);
-  matchState = {
-    words: shuffle([...picks]),
-    defs: shuffle([...picks]),
-    selectedWord: null,
-    selectedDef: null,
-    matched: 0,
-    startedAt: performance.now(),
-    timer: null,
-  };
-  document.getElementById("m-total").textContent = MATCH_LEN;
-  document.getElementById("m-score").textContent = "0";
-  document.getElementById("m-win").hidden = true;
-
-  renderMatchBoard();
-  startMatchTimer();
-}
-
-function startMatchTimer() {
-  const timerEl = document.getElementById("m-timer");
-  if (matchState.timer) cancelAnimationFrame(matchState.timer);
-  const tick = () => {
-    if (!matchState) return;
-    const s = (performance.now() - matchState.startedAt) / 1000;
-    timerEl.textContent = s.toFixed(1) + "s";
-    matchState.timer = requestAnimationFrame(tick);
-  };
-  tick();
-}
-
-function renderMatchBoard() {
-  const wrapW = document.getElementById("m-words");
-  const wrapD = document.getElementById("m-defs");
-  wrapW.innerHTML = "";
-  wrapD.innerHTML = "";
-
-  matchState.words.forEach(w => {
-    const tile = document.createElement("button");
-    tile.className = "match-tile word";
-    tile.textContent = w.word;
-    tile.dataset.word = w.word;
-    tile.addEventListener("click", () => selectWord(tile, w));
-    wrapW.appendChild(tile);
-  });
-  matchState.defs.forEach(w => {
-    const tile = document.createElement("button");
-    tile.className = "match-tile def";
-    tile.textContent = w.def;
-    tile.dataset.word = w.word;
-    tile.addEventListener("click", () => selectDef(tile, w));
-    wrapD.appendChild(tile);
-  });
-}
-
-function selectWord(tile, w) {
-  if (tile.classList.contains("done")) return;
-  document.querySelectorAll(".match-tile.word.selected").forEach(t => t.classList.remove("selected"));
-  tile.classList.add("selected");
-  matchState.selectedWord = { tile, w };
-  tryMatch();
-}
-function selectDef(tile, w) {
-  if (tile.classList.contains("done")) return;
-  document.querySelectorAll(".match-tile.def.selected").forEach(t => t.classList.remove("selected"));
-  tile.classList.add("selected");
-  matchState.selectedDef = { tile, w };
-  tryMatch();
-}
-
-function tryMatch() {
-  if (!matchState.selectedWord || !matchState.selectedDef) return;
-  const { selectedWord: sw, selectedDef: sd } = matchState;
-  if (sw.w.word === sd.w.word) {
-    [sw.tile, sd.tile].forEach(t => {
-      t.classList.add("flash-ok");
-      setTimeout(() => { t.classList.remove("selected", "flash-ok"); t.classList.add("done"); t.disabled = true; }, 500);
-    });
-    matchState.matched++;
-    document.getElementById("m-score").textContent = matchState.matched;
-    if (matchState.matched === MATCH_LEN) winMatch();
-  } else {
-    [sw.tile, sd.tile].forEach(t => {
-      t.classList.add("flash-no");
-      setTimeout(() => { t.classList.remove("selected", "flash-no"); }, 500);
-    });
-  }
-  matchState.selectedWord = null;
-  matchState.selectedDef = null;
-}
-
-function winMatch() {
-  cancelAnimationFrame(matchState.timer);
-  const elapsed = ((performance.now() - matchState.startedAt) / 1000).toFixed(1);
-  document.getElementById("m-win").hidden = false;
-  document.getElementById("m-win-text").textContent =
-    `${MATCH_LEN} pairs in ${elapsed} seconds.`;
-  document.getElementById("m-again").onclick = startMatch;
-}
-
-// ============ UTIL ============
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-// ============ INIT ============
-document.querySelectorAll("[data-route]").forEach(el => {
-  el.addEventListener("click", () => go(el.dataset.route));
-});
-go("home");
