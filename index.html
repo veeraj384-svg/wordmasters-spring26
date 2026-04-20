@@ -10,163 +10,107 @@
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="aurora" aria-hidden="true">
-    <span class="blob blob-a"></span>
-    <span class="blob blob-b"></span>
-    <span class="blob blob-c"></span>
-  </div>
+  <div class="aurora" aria-hidden="true"><span class="blob blob-a"></span><span class="blob blob-b"></span><span class="blob blob-c"></span></div>
 
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <defs>
-            <linearGradient id="lg" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0%" stop-color="#f9d776"/>
-              <stop offset="100%" stop-color="#c98f2b"/>
-            </linearGradient>
-          </defs>
-          <path d="M6 6 L12 26 L16 14 L20 26 L26 6" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <svg viewBox="0 0 32 32"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#f9d776"/><stop offset="100%" stop-color="#c98f2b"/></linearGradient></defs>
+          <path d="M6 6 L12 26 L16 14 L20 26 L26 6" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <div class="brand-text">
-        <span class="brand-name">WordMasters</span>
-        <span class="brand-sub">Practice · Spring 2026</span>
-      </div>
+      <div class="brand-text"><span class="brand-name">WordMasters</span><span class="brand-sub">Practice · Spring 2026</span></div>
     </div>
     <nav class="nav">
       <button class="nav-link" data-route="home">Overview</button>
       <button class="nav-link" data-route="study">Study</button>
       <button class="nav-link" data-route="quiz">Quiz</button>
       <button class="nav-link" data-route="match">Match</button>
+      <button class="nav-link" data-route="story">Story</button>
     </nav>
-    <div class="meta">
-      <div class="streak" title="Words mastered">
-        <span id="meta-mastered">0</span>/25 mastered
-      </div>
-    </div>
+    <div class="meta"><div class="streak"><span id="meta-mastered">0</span>/25 mastered</div></div>
   </header>
 
   <main id="view"></main>
 
-  <footer class="footer">
-    <span>Crafted for the Spring '26 WordMasters challenge · 25-word set</span>
-  </footer>
+  <footer class="footer"><span>Crafted for the Spring '26 WordMasters challenge · 25-word set</span></footer>
 
-  <!-- ============== TEMPLATES ============== -->
   <template id="tpl-home">
-    <section class="hero">
-      <div class="hero-inner">
-        <span class="eyebrow">Spring 2026 · Set 01</span>
-        <h1>Master twenty-five words.<br/><em>Own the competition.</em></h1>
-        <p class="hero-sub">A focused practice arena built around your list — flashcards to lock in definitions, quizzes to stress-test recall, and a matching gauntlet to prove it all stuck.</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" data-route="study">Start studying →</button>
-          <button class="btn btn-ghost" data-route="quiz">Take the quiz</button>
-        </div>
-        <div class="stat-row">
-          <div class="stat"><span class="stat-n">25</span><span class="stat-l">words</span></div>
-          <div class="stat"><span class="stat-n">3</span><span class="stat-l">practice modes</span></div>
-          <div class="stat"><span class="stat-n" id="hero-progress">0%</span><span class="stat-l">mastery</span></div>
-        </div>
+    <section class="hero"><div class="hero-inner">
+      <span class="eyebrow">Spring 2026 · Set 01</span>
+      <h1>Master twenty-five words.<br/><em>Own the competition.</em></h1>
+      <p class="hero-sub">Four modes built for depth — flashcards with etymology, synonyms, antonyms and trick meanings; a tougher mixed-format quiz; a timed match; and a story where every blank tests real understanding.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-route="study">Start studying →</button>
+        <button class="btn btn-ghost" data-route="story">Try the story</button>
       </div>
-    </section>
-
+      <div class="stat-row">
+        <div class="stat"><span class="stat-n">25</span><span class="stat-l">words</span></div>
+        <div class="stat"><span class="stat-n">4</span><span class="stat-l">practice modes</span></div>
+        <div class="stat"><span class="stat-n" id="hero-progress">0%</span><span class="stat-l">mastery</span></div>
+      </div>
+    </div></section>
     <section class="wordlist">
-      <div class="section-head">
-        <h2>The Word List</h2>
-        <p>Click any card to peek at its definition — or jump straight into a practice mode.</p>
-      </div>
+      <div class="section-head"><h2>The Word List</h2><p>Tap any card for the primary definition and a secondary meaning to watch out for.</p></div>
       <div id="word-grid" class="word-grid"></div>
     </section>
   </template>
 
   <template id="tpl-study">
     <section class="study">
-      <div class="section-head">
-        <h2>Flashcards</h2>
-        <p>Click the card to flip. Mark each word as <em>learning</em> or <em>mastered</em> to track progress.</p>
-      </div>
-
+      <div class="section-head"><h2>Deep Flashcards</h2><p>Flip for the definition, synonyms, antonyms, a trick meaning, a nuance tip, and the word's root.</p></div>
       <div class="study-frame">
-        <button class="arrow arrow-left" id="prev-card" aria-label="Previous">‹</button>
-        <div class="flash-wrap">
-          <div class="flash" id="flash">
-            <div class="flash-inner">
-              <div class="flash-face flash-front">
-                <span class="flash-kicker" id="flash-idx">1 / 25</span>
-                <h3 class="flash-word" id="flash-word">—</h3>
-                <span class="flash-pos" id="flash-pos">part of speech</span>
-                <span class="flash-hint">click to reveal</span>
-              </div>
-              <div class="flash-face flash-back">
-                <span class="flash-kicker">definition</span>
-                <p class="flash-def" id="flash-def">—</p>
-                <div class="flash-example">
-                  <span class="flash-kicker">in context</span>
-                  <p id="flash-ex">—</p>
-                </div>
-              </div>
-            </div>
+        <button class="arrow arrow-left" id="prev-card">‹</button>
+        <div class="flash-wrap"><div class="flash" id="flash"><div class="flash-inner">
+          <div class="flash-face flash-front">
+            <span class="flash-kicker" id="flash-idx">1 / 25</span>
+            <h3 class="flash-word" id="flash-word">—</h3>
+            <span class="flash-pos" id="flash-pos">part of speech</span>
+            <span class="flash-hint">click to reveal</span>
           </div>
-        </div>
-        <button class="arrow arrow-right" id="next-card" aria-label="Next">›</button>
+          <div class="flash-face flash-back"></div>
+        </div></div></div>
+        <button class="arrow arrow-right" id="next-card">›</button>
       </div>
-
       <div class="study-controls">
         <button class="chip chip-learn" id="mark-learning">Still learning</button>
         <button class="chip chip-master" id="mark-mastered">Mastered</button>
       </div>
-
-      <div class="progress">
-        <div class="progress-bar"><span id="study-bar"></span></div>
-        <span class="progress-label"><span id="study-count">0</span> of 25 mastered</span>
-      </div>
+      <div class="progress"><div class="progress-bar"><span id="study-bar"></span></div>
+        <span class="progress-label"><span id="study-count">0</span> of 25 mastered</span></div>
     </section>
   </template>
 
   <template id="tpl-quiz">
     <section class="quiz">
-      <div class="section-head">
-        <h2>Multiple Choice Quiz</h2>
-        <p>Pick the word that matches the definition. Ten questions, drawn at random from your set.</p>
-      </div>
-
+      <div class="section-head"><h2>Hard Mode Quiz</h2><p>Six question types — definition, synonym, antonym, fill-in-the-blank, trick meaning, and odd-one-out — with distractors drawn from the most commonly confused words.</p></div>
       <div class="quiz-card" id="quiz-card">
-        <div class="quiz-head">
-          <span class="quiz-kicker">Question <span id="q-idx">1</span> of <span id="q-total">10</span></span>
-          <span class="quiz-score">Score · <span id="q-score">0</span></span>
-        </div>
+        <div class="quiz-head"><span class="quiz-kicker">Question <span id="q-idx">1</span> of <span id="q-total">10</span></span><span class="quiz-score">Score · <span id="q-score">0</span></span></div>
         <p class="quiz-prompt" id="q-prompt">Loading…</p>
         <div class="quiz-options" id="q-options"></div>
-        <div class="quiz-foot">
-          <span id="q-feedback" class="q-feedback"></span>
-          <button id="q-next" class="btn btn-primary" hidden>Next →</button>
-        </div>
+        <div class="quiz-foot"><span id="q-feedback" class="q-feedback"></span><button id="q-next" class="btn btn-primary" hidden>Next →</button></div>
       </div>
     </section>
   </template>
 
   <template id="tpl-match">
     <section class="match">
-      <div class="section-head">
-        <h2>Match · Word ↔ Definition</h2>
-        <p>Tap a word, then tap its definition. Clear the board as quickly as you can.</p>
+      <div class="section-head"><h2>Match · Word ↔ Definition</h2><p>Tap a word, then tap its definition. Clear the board as quickly as you can.</p></div>
+      <div class="match-meta"><span>Matched: <strong id="m-score">0</strong> / <span id="m-total">8</span></span><span>Time: <strong id="m-timer">0.0s</strong></span><button class="btn btn-ghost btn-sm" id="m-reset">New round</button></div>
+      <div class="match-board"><div class="match-col" id="m-words"></div><div class="match-col" id="m-defs"></div></div>
+      <div class="match-win" id="m-win" hidden><h3>Cleared!</h3><p id="m-win-text"></p><button class="btn btn-primary" id="m-again">Play again</button></div>
+    </section>
+  </template>
+
+  <template id="tpl-story">
+    <section class="story">
+      <div class="section-head"><h2>The Brink of Rookwood</h2><p>A short tale with twenty-five blanks. Pick the right word from each dropdown, then press <em>Check</em>.</p></div>
+      <div class="story-card"><p class="story-body" id="story-body"></p></div>
+      <div class="story-actions">
+        <button class="btn btn-primary" id="story-check">Check my answers</button>
+        <button class="btn btn-ghost" id="story-reset">Reset</button>
+        <span class="story-count"><span id="story-filled">0</span>/<span id="story-total">25</span> blanks</span>
       </div>
-      <div class="match-meta">
-        <span>Matched: <strong id="m-score">0</strong> / <span id="m-total">8</span></span>
-        <span>Time: <strong id="m-timer">0.0s</strong></span>
-        <button class="btn btn-ghost btn-sm" id="m-reset">New round</button>
-      </div>
-      <div class="match-board">
-        <div class="match-col" id="m-words"></div>
-        <div class="match-col" id="m-defs"></div>
-      </div>
-      <div class="match-win" id="m-win" hidden>
-        <h3>Cleared!</h3>
-        <p id="m-win-text"></p>
-        <button class="btn btn-primary" id="m-again">Play again</button>
-      </div>
+      <div class="story-result" id="story-result" hidden></div>
     </section>
   </template>
 
