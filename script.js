@@ -226,3 +226,374 @@ const WORDS = [
     tip:"Clangor = *metallic*. Clamor = *of voices*.",
     root:"Latin clangere, 'to resound.'" },
 ];
+// ============ CONFUSION GROUPS (for smart distractors) ============
+const GROUPS = [
+  ["sallow","ashen","ruddy"],
+  ["clamor","clangor"],
+  ["spurn","reject","withdraw"],
+  ["dormant","fallow","immobile","neglect"],
+  ["zeal","pluck"],
+  ["prohibit","repeal","reject"],
+  ["deteriorate","fluctuation"],
+  ["elusive","dormant"],
+  ["sect","clique"],
+  ["brink","flaw"],
+  ["pursue","withdraw"],
+  ["tepid","zeal"],
+];
+function confusionPool(word){
+  const pool = new Set();
+  GROUPS.forEach(g => { if (g.includes(word)) g.forEach(x => { if (x !== word) pool.add(x); }); });
+  return [...pool];
+}
+
+// ============ STORY (25 blanks, uses every word) ============
+const STORY = [
+  "In the drafty halls of Rookwood College, a young linguist named Elara watched the old curriculum ",
+  {answer:"deteriorate"},
+  " under years of ",
+  {answer:"neglect"},
+  ". The faculty had splintered into a small, whispering ",
+  {answer:"clique"},
+  " — a self-styled ",
+  {answer:"sect"},
+  " of traditionalists who met in a back parlor to ",
+  {answer:"clamor"},
+  " for the old ways. They would ",
+  {answer:"spurn"},
+  " any outsider who dared suggest reform. Elara did not ",
+  {answer:"withdraw"},
+  ". She was not one to ",
+  {answer:"reject"},
+  " a challenge, even when her prospects looked ",
+  {answer:"sallow"},
+  " and the dean's review committee had grown ",
+  {answer:"tepid"},
+  " in its support. One grey morning she stood at the ",
+  {answer:"brink"},
+  " of the chapel steps, her face ",
+  {answer:"ashen"},
+  " with nerves but her eyes burning with ",
+  {answer:"zeal"},
+  ". She had drafted a petition to ",
+  {answer:"repeal"},
+  " the oldest statute in the college — the one that would ",
+  {answer:"prohibit"},
+  " any woman from chairing a department. The dean's ",
+  {answer:"ruddy"},
+  " face turned ",
+  {answer:"immobile"},
+  " as she read the first line aloud. An answer, it seemed, was ",
+  {answer:"elusive"},
+  ". For months the campaign lay ",
+  {answer:"dormant"},
+  " in committee, tossed about by the endless ",
+  {answer:"fluctuation"},
+  " of faculty opinion. Friends urged her to ",
+  {answer:"pursue"},
+  " a quieter path, to let a single dusty ",
+  {answer:"flaw"},
+  " in the old charter grow over like a ",
+  {answer:"fallow"},
+  " field. But Elara had the ",
+  {answer:"pluck"},
+  " to press on, even when the council chamber echoed with a terrible ",
+  {answer:"clangor"},
+  " of dissent.",
+];
+
+// ============ STATE ============
+const STORAGE_KEY = "wordmasters-spring26-v2";
+const state = loadState();
+function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+    return { status:s.status||{}, route:"home", studyIdx:0 };
+  } catch { return { status:{}, route:"home", studyIdx:0 }; }
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({status:state.status})); }catch{}
+}
+const byWord = Object.fromEntries(WORDS.map(w => [w.word, w]));
+
+// ============ ROUTER ============
+const view = document.getElementById("view");
+function go(route){
+  state.route = route;
+  document.querySelectorAll(".nav-link").forEach(n => n.classList.toggle("active", n.dataset.route===route));
+  render();
+}
+function render(){
+  const tpl = document.getElementById("tpl-"+state.route);
+  view.innerHTML = "";
+  view.appendChild(tpl.content.cloneNode(true));
+  view.firstElementChild.classList.add("fade-in");
+  if (state.route==="home") mountHome();
+  if (state.route==="study") mountStudy();
+  if (state.route==="quiz") mountQuiz();
+  if (state.route==="match") mountMatch();
+  if (state.route==="story") mountStory();
+  updateMeta();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function updateMeta(){
+  const m = Object.values(state.status).filter(s=>s==="mastered").length;
+  const el = document.getElementById("meta-mastered"); if (el) el.textContent = m;
+  const hero = document.getElementById("hero-progress"); if (hero) hero.textContent = Math.round(m/WORDS.length*100)+"%";
+}
+
+// ============ HOME ============
+function mountHome(){
+  const grid = document.getElementById("word-grid");
+  WORDS.forEach((w,i)=>{
+    const card = document.createElement("div");
+    card.className = "word-card" + (state.status[w.word]==="mastered"?" mastered":"");
+    card.innerHTML = `
+      <div class="word-card-num">Word ${String(i+1).padStart(2,"0")}</div>
+      <div class="word-card-word">${w.word}</div>
+      <div class="word-card-pos">${w.pos}</div>
+      <div class="word-card-def">${w.def}<br><em style="color:var(--gold)">Also:</em> ${w.alt}</div>`;
+    card.addEventListener("click", ()=>card.classList.toggle("open"));
+    grid.appendChild(card);
+  });
+}
+
+// ============ STUDY (deep flashcards) ============
+function mountStudy(){
+  const flash=document.getElementById("flash");
+  const idxEl=document.getElementById("flash-idx");
+  const wordEl=document.getElementById("flash-word");
+  const posEl=document.getElementById("flash-pos");
+  const bar=document.getElementById("study-bar");
+  const count=document.getElementById("study-count");
+  const mL=document.getElementById("mark-learning");
+  const mM=document.getElementById("mark-mastered");
+
+  function renderCard(){
+    const w = WORDS[state.studyIdx];
+    flash.classList.remove("flipped");
+    idxEl.textContent = `${state.studyIdx+1} / ${WORDS.length}`;
+    wordEl.textContent = w.word;
+    posEl.textContent = `${w.pos}${w.pron?" · /"+w.pron+"/":""}`;
+
+    const back = document.querySelector(".flash-back");
+    back.innerHTML = `
+      <span class="flash-kicker">definition</span>
+      <p class="flash-def">${w.def}</p>
+      <div class="deep-grid">
+        <div class="deep-box"><span class="deep-label">Synonyms</span><span class="deep-val">${w.syn.join(" · ")}</span></div>
+        <div class="deep-box"><span class="deep-label">Antonyms</span><span class="deep-val">${w.ant.join(" · ")}</span></div>
+        <div class="deep-box deep-wide"><span class="deep-label">Trick meaning</span><span class="deep-val">${w.alt}</span></div>
+        <div class="deep-box deep-wide"><span class="deep-label">Don't confuse</span><span class="deep-val">${w.tip}</span></div>
+        <div class="deep-box deep-wide"><span class="deep-label">Root</span><span class="deep-val" style="font-style:italic">${w.root}</span></div>
+      </div>
+      <div class="flash-example">
+        <span class="flash-kicker">in context</span>
+        <p>${w.ex[0]}</p>
+        <p>${w.ex[1]}</p>
+      </div>`;
+
+    const s = state.status[w.word];
+    mL.classList.toggle("active-learn", s==="learning");
+    mM.classList.toggle("active-master", s==="mastered");
+    const mastered = Object.values(state.status).filter(s=>s==="mastered").length;
+    bar.style.width = (mastered/WORDS.length*100)+"%";
+    count.textContent = mastered;
+  }
+  flash.addEventListener("click", ()=>flash.classList.toggle("flipped"));
+  document.getElementById("prev-card").addEventListener("click", e=>{e.stopPropagation(); state.studyIdx=(state.studyIdx-1+WORDS.length)%WORDS.length; renderCard();});
+  document.getElementById("next-card").addEventListener("click", e=>{e.stopPropagation(); state.studyIdx=(state.studyIdx+1)%WORDS.length; renderCard();});
+  mL.addEventListener("click", ()=>{const w=WORDS[state.studyIdx]; state.status[w.word]= state.status[w.word]==="learning"? undefined:"learning"; if(!state.status[w.word]) delete state.status[w.word]; saveState(); renderCard(); updateMeta();});
+  mM.addEventListener("click", ()=>{const w=WORDS[state.studyIdx]; state.status[w.word]= state.status[w.word]==="mastered"? undefined:"mastered"; if(!state.status[w.word]) delete state.status[w.word]; saveState(); renderCard(); updateMeta();});
+  renderCard();
+}
+
+// ============ QUIZ (6 question types, smart distractors) ============
+const QUIZ_LEN = 10;
+let quizDeck=[], quizIdx=0, quizScore=0;
+
+function pickDistractors(target, n=3){
+  const pool = confusionPool(target.word);
+  const rest = shuffle(WORDS.filter(w=>w.word!==target.word && !pool.includes(w.word))).map(w=>w.word);
+  return shuffle([...pool]).concat(rest).slice(0,n).map(x=>byWord[x]);
+}
+
+const QUESTION_TYPES = [
+  // 1. Definition → word
+  t => ({ prompt:`Choose the word that best matches this definition: "${t.def}"`, correct:t.word,
+    options: shuffle([t, ...pickDistractors(t,3)]).map(w=>w.word) }),
+  // 2. Synonym
+  t => { const syn = t.syn[Math.floor(Math.random()*t.syn.length)];
+    return { prompt:`Which word is CLOSEST in meaning to "${syn}"?`, correct:t.word,
+      options: shuffle([t, ...pickDistractors(t,3)]).map(w=>w.word) }; },
+  // 3. Antonym
+  t => { const a = t.ant[Math.floor(Math.random()*t.ant.length)];
+    return { prompt:`Which word is MOST OPPOSITE in meaning to "${a}"?`, correct:t.word,
+      options: shuffle([t, ...pickDistractors(t,3)]).map(w=>w.word) }; },
+  // 4. Cloze (fill the blank)
+  t => { const sent = t.ex[0].replace(new RegExp(t.word, "i"), "_____");
+    return { prompt:`Fill the blank:\n\n"${sent}"`, correct:t.word,
+      options: shuffle([t, ...pickDistractors(t,3)]).map(w=>w.word) }; },
+  // 5. Alt / trick meaning
+  t => ({ prompt:`Which word ALSO carries this secondary meaning: "${t.alt}"`, correct:t.word,
+    options: shuffle([t, ...pickDistractors(t,3)]).map(w=>w.word) }),
+  // 6. Odd one out — pick the word that does NOT belong with 3 synonyms of the target's antonym group
+  t => { const a = shuffle(t.ant).slice(0,3);
+    const choices = shuffle([t.word, ...pickDistractors(t,3).map(w=>w.word)]);
+    return { prompt:`Which word does NOT belong with these: "${a.join(", ")}"?`, correct:t.word, options: choices }; },
+];
+
+function mountQuiz(){
+  const picks = shuffle([...WORDS]).slice(0, QUIZ_LEN);
+  quizDeck = picks.map(t => {
+    const make = QUESTION_TYPES[Math.floor(Math.random()*QUESTION_TYPES.length)];
+    return make(t);
+  });
+  quizIdx=0; quizScore=0;
+  document.getElementById("q-total").textContent = QUIZ_LEN;
+  renderQuizQuestion();
+}
+function renderQuizQuestion(){
+  if (quizIdx>=QUIZ_LEN) return renderQuizResult();
+  const q = quizDeck[quizIdx];
+  document.getElementById("q-idx").textContent = quizIdx+1;
+  document.getElementById("q-score").textContent = quizScore;
+  document.getElementById("q-prompt").textContent = q.prompt;
+  const wrap = document.getElementById("q-options");
+  wrap.innerHTML = "";
+  const keys = ["A","B","C","D"];
+  q.options.forEach((opt,i)=>{
+    const b = document.createElement("button");
+    b.className = "quiz-option";
+    b.dataset.word = opt;
+    b.innerHTML = `<span class="opt-key">${keys[i]}</span><span>${opt}</span>`;
+    b.addEventListener("click", ()=>answerQuiz(b, opt, q));
+    wrap.appendChild(b);
+  });
+  const fb = document.getElementById("q-feedback"); fb.textContent=""; fb.className="q-feedback";
+  document.getElementById("q-next").hidden = true;
+}
+function answerQuiz(btn, chosen, q){
+  const buttons=[...document.querySelectorAll(".quiz-option")];
+  buttons.forEach(b=>b.disabled=true);
+  const correct = chosen===q.correct;
+  if (correct){ btn.classList.add("correct"); quizScore++;
+    const fb=document.getElementById("q-feedback"); fb.textContent="Exactly — "+q.correct; fb.classList.add("good"); }
+  else { btn.classList.add("wrong");
+    buttons.forEach(b=>{ if(b.dataset.word===q.correct) b.classList.add("correct"); });
+    const w = byWord[q.correct];
+    const fb=document.getElementById("q-feedback");
+    fb.textContent = `Answer: ${q.correct}. ${w.tip}`; fb.classList.add("bad"); }
+  document.getElementById("q-score").textContent = quizScore;
+  const next = document.getElementById("q-next");
+  next.hidden = false;
+  next.onclick = ()=>{ quizIdx++; renderQuizQuestion(); };
+}
+function renderQuizResult(){
+  const card = document.getElementById("quiz-card");
+  const pct = Math.round(quizScore/QUIZ_LEN*100);
+  const circ = 2*Math.PI*70, dash = circ*(quizScore/QUIZ_LEN);
+  const msg = pct===100?"Flawless. Tournament ready."
+    : pct>=80?"Strong — a couple more reps and it is locked in."
+    : pct>=50?"Solid start — revisit the study cards."
+    : "Warm-up done. Go deeper in study and come back swinging.";
+  card.innerHTML = `<div class="quiz-result">
+    <div class="score-ring">
+      <svg width="160" height="160">
+        <circle cx="80" cy="80" r="70" stroke="rgba(255,255,255,0.08)" stroke-width="10" fill="none"/>
+        <circle cx="80" cy="80" r="70" stroke="url(#grad)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${dash} ${circ}"/>
+        <defs><linearGradient id="grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f9d776"/><stop offset="1" stop-color="#c98f2b"/></linearGradient></defs>
+      </svg>
+      <span class="score-num">${quizScore}<span style="color:var(--muted); font-size:24px;">/${QUIZ_LEN}</span></span>
+    </div>
+    <h3>${pct}%</h3><p>${msg}</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" id="q-retry">Try another round</button>
+      <button class="btn btn-ghost" id="q-back">Back to study</button>
+    </div></div>`;
+  document.getElementById("q-retry").addEventListener("click", mountQuiz);
+  document.getElementById("q-back").addEventListener("click", ()=>go("study"));
+}
+
+// ============ MATCH (unchanged from v1) ============
+const MATCH_LEN = 8;
+let matchState = null;
+function mountMatch(){ startMatch(); document.getElementById("m-reset").addEventListener("click", startMatch); }
+function startMatch(){
+  const picks = shuffle([...WORDS]).slice(0, MATCH_LEN);
+  matchState = { words:shuffle([...picks]), defs:shuffle([...picks]), selectedWord:null, selectedDef:null, matched:0, startedAt:performance.now(), timer:null };
+  document.getElementById("m-total").textContent = MATCH_LEN;
+  document.getElementById("m-score").textContent = "0";
+  document.getElementById("m-win").hidden = true;
+  renderMatchBoard(); startMatchTimer();
+}
+function startMatchTimer(){ const el=document.getElementById("m-timer"); if(matchState.timer) cancelAnimationFrame(matchState.timer);
+  const tick=()=>{ if(!matchState) return; el.textContent=((performance.now()-matchState.startedAt)/1000).toFixed(1)+"s"; matchState.timer=requestAnimationFrame(tick); }; tick(); }
+function renderMatchBoard(){
+  const wW=document.getElementById("m-words"), wD=document.getElementById("m-defs"); wW.innerHTML=""; wD.innerHTML="";
+  matchState.words.forEach(w=>{ const t=document.createElement("button"); t.className="match-tile word"; t.textContent=w.word; t.addEventListener("click",()=>selectWord(t,w)); wW.appendChild(t); });
+  matchState.defs.forEach(w=>{ const t=document.createElement("button"); t.className="match-tile def"; t.textContent=w.def; t.addEventListener("click",()=>selectDef(t,w)); wD.appendChild(t); });
+}
+function selectWord(t,w){ if(t.classList.contains("done")) return; document.querySelectorAll(".match-tile.word.selected").forEach(x=>x.classList.remove("selected")); t.classList.add("selected"); matchState.selectedWord={tile:t,w}; tryMatch(); }
+function selectDef(t,w){ if(t.classList.contains("done")) return; document.querySelectorAll(".match-tile.def.selected").forEach(x=>x.classList.remove("selected")); t.classList.add("selected"); matchState.selectedDef={tile:t,w}; tryMatch(); }
+function tryMatch(){
+  if(!matchState.selectedWord||!matchState.selectedDef) return;
+  const {selectedWord:sw, selectedDef:sd}=matchState;
+  if (sw.w.word===sd.w.word){ [sw.tile,sd.tile].forEach(t=>{ t.classList.add("flash-ok"); setTimeout(()=>{ t.classList.remove("selected","flash-ok"); t.classList.add("done"); t.disabled=true; },500); });
+    matchState.matched++; document.getElementById("m-score").textContent=matchState.matched;
+    if (matchState.matched===MATCH_LEN) winMatch();
+  } else { [sw.tile,sd.tile].forEach(t=>{ t.classList.add("flash-no"); setTimeout(()=>t.classList.remove("selected","flash-no"),500); }); }
+  matchState.selectedWord=null; matchState.selectedDef=null;
+}
+function winMatch(){ cancelAnimationFrame(matchState.timer); const e=((performance.now()-matchState.startedAt)/1000).toFixed(1);
+  document.getElementById("m-win").hidden=false; document.getElementById("m-win-text").textContent=`${MATCH_LEN} pairs in ${e} seconds.`;
+  document.getElementById("m-again").onclick=startMatch; }
+
+// ============ STORY MODE ============
+function mountStory(){
+  const wrap = document.getElementById("story-body");
+  wrap.innerHTML = "";
+  const answers = STORY.filter(x=>typeof x!=="string").map(x=>x.answer);
+  let blankIdx = 0;
+  STORY.forEach(part=>{
+    if (typeof part === "string"){
+      wrap.appendChild(document.createTextNode(part));
+    } else {
+      const sel = document.createElement("select");
+      sel.className = "story-blank";
+      sel.dataset.answer = part.answer;
+      sel.dataset.idx = blankIdx++;
+      sel.innerHTML = `<option value="">— choose —</option>` +
+        WORDS.map(w=>`<option value="${w.word}">${w.word}</option>`).join("");
+      wrap.appendChild(sel);
+    }
+  });
+  document.getElementById("story-total").textContent = answers.length;
+  document.getElementById("story-check").onclick = checkStory;
+  document.getElementById("story-reset").onclick = mountStory;
+  document.getElementById("story-result").hidden = true;
+}
+function checkStory(){
+  const selects = document.querySelectorAll(".story-blank");
+  let right = 0;
+  const missed = [];
+  selects.forEach(sel=>{
+    sel.classList.remove("ok","no");
+    const chosen = sel.value;
+    if (chosen === sel.dataset.answer){ sel.classList.add("ok"); right++; }
+    else { sel.classList.add("no"); missed.push({got:chosen||"(blank)", want:sel.dataset.answer}); }
+  });
+  const total = selects.length;
+  const out = document.getElementById("story-result");
+  out.hidden = false;
+  out.innerHTML = `
+    <h3>${right} / ${total} correct</h3>
+    <p>${right===total?"Perfect — you read the whole story like a native.":"Hover a red dropdown to see the intended word; the tooltips below show each miss."}</p>
+    ${missed.length? `<ul class="miss-list">${missed.map(m=>`<li><strong>${m.want}</strong> — you chose <em>${m.got}</em>. ${byWord[m.want].tip}</li>`).join("")}</ul>`:""}`;
+  window.scrollTo({top: document.body.scrollHeight, behavior:"smooth"});
+}
+
+// ============ UTIL + INIT ============
+function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+document.querySelectorAll("[data-route]").forEach(el=>el.addEventListener("click", ()=>go(el.dataset.route)));
+go("home");
